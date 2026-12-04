@@ -61,8 +61,24 @@ def format_date(created_at):
     return f"{MONTHS[month - 1]} {year} to Present"
 
 
+# Words .title() gets wrong ("Ha Tv App", "Typescript").
+SPECIAL_WORDS = {"tv": "TV", "ha": "HA", "rov": "ROV", "smb": "SMB", "nas": "NAS", "api": "API",
+                 "ui": "UI", "ios": "iOS", "macos": "macOS", "pwa": "PWA", "typescript": "TypeScript",
+                 "javascript": "JavaScript", "github": "GitHub", "obs": "OBS", "dns": "DNS", "arc": "ARC"}
+
+
 def title_case(name):
-    return re.sub(r"[-_]+", " ", name).title()
+    words = re.sub(r"[-_]+", " ", name).split()
+    return " ".join(SPECIAL_WORDS.get(w.lower(), w[:1].upper() + w[1:].lower()) for w in words)
+
+
+def app_link_html(repo):
+    """A link to the running app, for repos whose GitHub "website" is set."""
+    url = (repo.get("homepage") or "").strip()
+    if not url.startswith("https://"):
+        return ""
+    return (f'<a class="repo-link" href="{url}" target="_blank" rel="noopener">Open the app →</a>\n'
+            f'            ')
 
 
 def infer_category(repo):
@@ -80,7 +96,8 @@ def infer_category(repo):
     media_signals = {"video", "video-editing", "design", "obs", "streaming",
                      "photography", "drone", "audio"}
     app_signals = {"ios", "macos", "swift", "swiftui", "android", "app",
-                   "game", "gamedev", "unity", "flutter", "react-native"}
+                   "game", "gamedev", "unity", "flutter", "react-native",
+                   "web-app", "pwa"}
     leadership_signals = {"leadership", "teaching", "mentoring", "community"}
 
     if topics & leadership_signals:
@@ -115,7 +132,7 @@ def build_card(repo):
         f'            <div class="project-date">{date}</div>\n'
         f'            <p>{desc}</p>\n'
         f'            <div class="chip-row">{chips}</div>\n'
-        f'            <a class="repo-link" href="https://github.com/{USERNAME}/{name}" '
+        f'            {app_link_html(repo)}<a class="repo-link" href="https://github.com/{USERNAME}/{name}" '
         f'target="_blank" rel="noopener">View on GitHub →</a>\n'
         f'          </div>\n'
     )
@@ -156,6 +173,12 @@ def refresh_autogen_cards(html, repos_by_name):
             f'<div class="chip-row">{chips}</div>',
             new_body, count=1, flags=re.DOTALL,
         )
+        new_body = re.sub(r"<h4>.*?</h4>", f"<h4>{title_case(repo['name'])}</h4>", new_body, count=1)
+        # The app link follows the repo's "website" field: added, changed or removed.
+        new_body = re.sub(r'<a class="repo-link" href="[^"]*"[^>]*>Open the app →</a>\n\s*', "", new_body)
+        new_body = new_body.replace(
+            f'<a class="repo-link" href="https://github.com/{USERNAME}/',
+            f'{app_link_html(repo)}<a class="repo-link" href="https://github.com/{USERNAME}/', 1)
         # An image added to assets/thumbs after the card was generated.
         if EMPTY_THUMB in new_body:
             new_body = new_body.replace(
