@@ -358,3 +358,4 @@ footer a:hover{color:var(--ink); text-decoration:underline; text-underline-offse
 @media (prefers-reduced-motion:no-preference){
   .nav-btn,.cta,.btn-p,.btn-s,.filter-btn,.icon-btn,.social-btn,.chip{transition:background-color .15s, border-color .15s, color .15s, filter .15s;}
 }
+.repo-link + .repo-link{margin-left:18px;}
