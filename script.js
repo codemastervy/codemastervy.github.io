@@ -21,6 +21,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const cards = document.querySelectorAll('.project-card[data-category]');
   if (!buttons.length || !cards.length) return;
 
+  const search = document.getElementById('projectSearch');
+  const noMatch = document.getElementById('noMatch');
+  let current = 'all';
+
+  // Both the filter and the search box decide what shows.
+  function apply() {
+    const words = (search ? search.value : '').toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const show = (current === 'all' || card.dataset.category === current) && words.every(w => text.includes(w));
+      card.hidden = !show;
+      if (show) shown++;
+    });
+    if (noMatch) noMatch.hidden = shown > 0;
+  }
+
+  function choose(filter) {
+    current = filter;
+    buttons.forEach(b => {
+      const on = b.dataset.filter === filter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    apply();
+  }
+
   buttons.forEach(btn => {
     const filter = btn.dataset.filter;
     const countEl = btn.querySelector('.filter-count');
@@ -31,18 +58,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     btn.addEventListener('click', () => {
-      buttons.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-      cards.forEach(card => {
-        const show = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !show;
-      });
+      choose(filter);
+      // Keep the choice in the address so a filtered view can be linked.
+      try { history.replaceState(null, '', filter === 'all' ? location.pathname : '#' + filter); } catch(e) {}
     });
   });
+
+  if (search) {
+    search.hidden = false; // useless without JavaScript, so it starts hidden
+    search.addEventListener('input', apply);
+  }
 
   // Hide any filter with nothing behind it, so you can't land on an empty grid.
   buttons.forEach(btn => {
@@ -51,10 +76,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const n = Array.from(cards).filter(c => c.dataset.category === filter).length;
     if (n === 0) btn.hidden = true;
   });
+
+  const wanted = location.hash.slice(1);
+  if (Array.from(buttons).some(b => b.dataset.filter === wanted && !b.hidden)) choose(wanted);
+  else apply(); // the browser may have restored text in the search box
 })();
+/* Copy the address from the page's own mail link (only where the browser allows it). */
+(function(){
+  const btn = document.getElementById('copyEmail');
+  const link = document.querySelector('main a[href^="mailto:"]');
+  if (!btn || !link || !navigator.clipboard) return;
+  const address = link.getAttribute('href').slice('mailto:'.length);
+  btn.hidden = false;
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(address).then(
+      () => { btn.textContent = 'Copied'; },
+      () => { btn.textContent = 'Could not copy'; });
+    setTimeout(() => { btn.textContent = 'Copy address'; }, 2000);
+  });
+})();
+/* The time in New Zealand, wherever the visitor is, with the right name for daylight time. */
+const NZ = { timeZone: 'Pacific/Auckland', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' };
+function nzZone(now){
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Pacific/Auckland', hour: '2-digit', hourCycle: 'h23' }).format(now));
+  return (hour - now.getUTCHours() + 24) % 24 === 13 ? 'NZDT' : 'NZST';
+}
 function tick(){
   const now = new Date();
   const el = document.getElementById('clock');
-  if (el) el.textContent = now.toLocaleTimeString('en-NZ',{hour12:false}) + ' NZST';
+  if (el) el.textContent = now.toLocaleTimeString('en-NZ', NZ) + ' ' + nzZone(now);
 }
 tick(); setInterval(tick,1000);
