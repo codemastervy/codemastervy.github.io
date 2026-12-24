@@ -4,13 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Isherveer Bhullar | Projects</title>
+<meta name="description" content="Apps, home server tools, underwater robots and other projects by Isherveer Bhullar.">
+<link rel="canonical" href="https://codemastervy.github.io/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isherveer Bhullar | Projects">
+<meta property="og:description" content="Apps, home server tools, underwater robots and other projects by Isherveer Bhullar.">
+<meta property="og:url" content="https://codemastervy.github.io/projects.html">
+<meta property="og:image" content="https://codemastervy.github.io/profile.jpg">
+<link rel="icon" type="image/jpeg" href="profile.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script>try{if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light');}catch(e){}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div class="blob blob1"></div>
 <div class="blob blob2"></div>
@@ -26,14 +35,14 @@
       <div class="rec"><span class="dot"></span>REC · PORTFOLIO</div>
     </div>
   </div>
-  <div class="nav-pill" id="tabs">
+  <nav class="nav-pill" id="tabs" aria-label="Pages">
     <a class="nav-btn" href="index.html">About</a>
     <a class="nav-btn" href="resume.html">Resume</a>
     <a class="nav-btn" href="videos.html">Videos</a>
-    <a class="nav-btn active" href="projects.html">Projects</a>
+    <a class="nav-btn active" aria-current="page" href="projects.html">Projects</a>
     <a class="nav-btn" href="credentials.html">Credentials</a>
     <a class="nav-btn" href="contact.html">Contact</a>
-  </div>
+  </nav>
   <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Switch colour theme">Light</button>
 </div>
 
@@ -58,7 +67,7 @@
   </aside>
 
   <!-- MAIN -->
-  <main>
+  <main id="main" tabindex="-1">
 
     <section class="panel active" id="projects">
       <div class="card glass">
@@ -70,12 +79,15 @@
         </div>
 
         <div class="filter-row">
-          <button class="filter-btn active" data-filter="all">Everything <span class="filter-count">37</span></button>
-          <button class="filter-btn" data-filter="app-dev">App dev <span class="filter-count">20</span></button>
-          <button class="filter-btn" data-filter="systems">Systems <span class="filter-count">14</span></button>
-          <button class="filter-btn" data-filter="media">Media <span class="filter-count">2</span></button>
-          <button class="filter-btn" data-filter="leadership">Leadership <span class="filter-count">1</span></button>
+          <button class="filter-btn active" aria-pressed="true" data-filter="all">Everything <span class="filter-count">37</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="app-dev">App dev <span class="filter-count">20</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="systems">Systems <span class="filter-count">14</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="media">Media <span class="filter-count">2</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="leadership">Leadership <span class="filter-count">1</span></button>
         </div>
+
+        <input class="project-search" id="projectSearch" type="search" placeholder="Search projects" aria-label="Search projects" hidden>
+        <p class="no-match" id="noMatch" role="status" hidden>No projects match.</p>
 
         <div class="project-grid">
           <div class="project-card" data-category="systems">
@@ -411,6 +423,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

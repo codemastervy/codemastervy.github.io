@@ -225,7 +225,7 @@ html.light .cta:hover, html.light .btn-p:hover{filter:brightness(1.35);}
 @media (max-width:600px){ .card{padding:24px 20px;} }
 
 .eyebrow{display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:16px;}
-h2.headline{font-family:'Newsreader',Georgia,serif; font-size:50px; line-height:1.08; font-weight:500; letter-spacing:-0.02em; margin-bottom:20px; text-wrap:balance;}
+h2.headline, h1.headline{font-family:'Newsreader',Georgia,serif; font-size:50px; line-height:1.08; font-weight:500; letter-spacing:-0.02em; margin-bottom:20px; text-wrap:balance;}
 @media (max-width:600px){ h2.headline{font-size:34px;} }
 .lede{font-size:17px; line-height:1.65; color:var(--ink-dim); max-width:62ch; margin-bottom:28px;}
 .btn-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:38px;}
@@ -359,3 +359,33 @@ footer a:hover{color:var(--ink); text-decoration:underline; text-underline-offse
   .nav-btn,.cta,.btn-p,.btn-s,.filter-btn,.icon-btn,.social-btn,.chip{transition:background-color .15s, border-color .15s, color .15s, filter .15s;}
 }
 .repo-link + .repo-link{margin-left:18px;}
+
+/* ---------------------------------------------------------------- helpers */
+
+.skip-link{position:absolute; left:16px; top:-60px; z-index:100; padding:10px 16px; border-radius:var(--radius-sm); background:var(--solid); color:var(--on-solid); text-decoration:none;}
+.skip-link:focus{top:12px;}
+main:focus{outline:none;}
+button.btn-s{font-family:inherit; cursor:pointer;}
+.btn-s[hidden]{display:none;}
+.project-search{
+  display:block; width:100%; max-width:360px; margin:-10px 0 24px; padding:10px 14px; border-radius:var(--radius-sm);
+  font:inherit; font-size:14px; color:var(--ink); background:var(--glass); border:1px solid var(--edge); border-top-color:var(--edge-top);
+}
+.project-search::placeholder{color:var(--ink-dim);}
+.project-search[hidden]{display:none;}
+.no-match{color:var(--ink-dim); margin-bottom:24px;}
+
+/* The resume on paper: plain black on white, no chrome. */
+@page{margin:16mm;}
+@media print{
+  .panel.active{animation:none;}
+  .card{padding:0;}
+  :root, html.light{--ink:#000; --ink-dim:#222; --ink-faint:#444; --glass:#fff; --glass-strong:#eee; --rule:#ccc; --edge:#ccc; --edge-top:#ccc; --accent:#000; --green:#000;}
+  body{background:#fff; font-size:11pt;}
+  body::before,.blob,.grain,.topbar,footer,.skip-link,.no-print,.sidebar .socials,.sidebar .cta,.clock,.avatar-wrap{display:none !important;}
+  .layout{display:block; padding:0; max-width:none;}
+  .sidebar{position:static; margin-bottom:16px;}
+  .glass,.box{background:none; border:none; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; padding:0;}
+  h2.headline{font-size:22pt;}
+  .t-item,.check-item,.cred-item{break-inside:avoid;}
+}

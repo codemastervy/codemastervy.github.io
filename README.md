@@ -14,7 +14,7 @@ Personal portfolio site, hosted on GitHub Pages: **https://codemastervy.github.i
 | `credentials.html` | Credentials |
 | `contact.html` | Contact |
 
-Each page shares `style.css` (all styling and light/dark theme) and `script.js` (theme toggle, clock, filter buttons).
+Each page shares `style.css` (all styling and light/dark theme) and `script.js` (theme toggle, New Zealand clock, project search and filters, copy button). `404.html` is what GitHub Pages shows for a wrong address.
 
 ## Editing
 
@@ -28,11 +28,23 @@ To add a new video, copy an existing `.v-card` block in `videos.html` and swap i
 
 To add a new project, copy an existing `.project-card` block in `projects.html`. Add a `<a class="repo-link" href="...">View on GitHub →</a>` line once the matching repo is public.
 
+When you change `style.css` or `script.js`, raise the `?v=` number in every page so returning visitors get the new file. When you add a page, list it in `sitemap.xml`.
+
+A filtered project list can be linked, for example `projects.html#app-dev`.
+
+## Tests
+
+```sh
+python3 -m unittest discover tests
+```
+
+They check the sync script and the pages (broken local links, unbalanced tags, undescribed images). CI runs them on every pull request, and the daily sync runs them before it commits.
+
 ## Automated project sync
 
 `projects.html` is not only edited by hand — `.github/workflows/sync-projects.yml` runs `scripts/sync_projects.py` on a daily cron (and can be triggered manually via `workflow_dispatch`). Each run:
 
-1. Calls the GitHub API for all public, non-fork repos under `codemastervy` (skipping this repo itself).
+1. Calls the GitHub API for all public repos that aren't forks or archived, under `codemastervy` (skipping this repo itself).
 2. Compares that list against the repo names already linked from `projects.html` (found by regexing existing `github.com/codemastervy/<name>"` links).
 3. For each repo not yet listed, generates a new `.project-card` block (title-cased name, description or a fallback line, creation date, up to 3 tags from topics/language) and inserts it right before the project grid's closing `</div></div></section>` markup.
 4. Updates the "Everything N" filter button count to match the new total card count.
