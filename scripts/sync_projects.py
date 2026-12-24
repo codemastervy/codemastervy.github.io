@@ -4,6 +4,7 @@
 Run by .github/workflows/sync-projects.yml. Safe to run manually too:
     python3 scripts/sync_projects.py
 """
+import html as htmllib
 import json
 import os
 import re
@@ -36,7 +37,7 @@ def thumb_html(name, title):
     return EMPTY_THUMB
 
 
-def fetch_repos():
+def fetch_page(page):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": USERNAME}
     # Authenticated requests get a 5,000/hour rate limit tied to this repo's
     # token instead of the 60/hour limit shared by every unauthenticated
@@ -45,11 +46,36 @@ def fetch_repos():
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(
-        f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=created",
+        f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=created&page={page}",
         headers=headers,
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
+
+
+def fetch_repos():
+    """Every public repo, 100 at a time."""
+    repos, page = [], 1
+    while True:
+        batch = fetch_page(page)
+        repos += batch
+        if len(batch) < 100:
+            return repos
+        page += 1
+
+
+def text(value):
+    """Repo metadata as safe HTML: a "<" in a description must not become markup."""
+    return htmllib.escape(value or "", quote=True)
+
+
+def description(repo):
+    return text(repo["description"] or f"See the {repo['name']} repository on GitHub for details.")
+
+
+def chips_html(repo):
+    tags = repo.get("topics") or ([repo["language"]] if repo.get("language") else [])
+    return "".join(f'<span class="chip">{text(title_case(t))}</span>' for t in tags[:3] or ["Project"])
 
 
 def existing_repo_names(html):
@@ -64,7 +90,8 @@ def format_date(created_at):
 # Words .title() gets wrong ("Ha Tv App", "Typescript").
 SPECIAL_WORDS = {"tv": "TV", "ha": "HA", "rov": "ROV", "smb": "SMB", "nas": "NAS", "api": "API",
                  "ui": "UI", "ios": "iOS", "macos": "macOS", "pwa": "PWA", "typescript": "TypeScript",
-                 "javascript": "JavaScript", "github": "GitHub", "obs": "OBS", "dns": "DNS", "arc": "ARC"}
+                 "javascript": "JavaScript", "github": "GitHub", "obs": "OBS", "dns": "DNS", "arc": "ARC",
+                 "nvr": "NVR", "dvd": "DVD", "html": "HTML", "css": "CSS", "hacs": "HACS", "ci": "CI"}
 
 
 def title_case(name):
@@ -77,7 +104,7 @@ def app_link_html(repo):
     url = (repo.get("homepage") or "").strip()
     if not url.startswith("https://"):
         return ""
-    return (f'<a class="repo-link" href="{url}" target="_blank" rel="noopener">Open the app →</a>\n'
+    return (f'<a class="repo-link" href="{text(url)}" target="_blank" rel="noopener">Open the app →</a>\n'
             f'            ')
 
 
@@ -114,13 +141,7 @@ def infer_category(repo):
 def build_card(repo):
     name = repo["name"]
     title = title_case(name)
-    desc = repo["description"] or f"See the {name} repository on GitHub for details."
     date = format_date(repo["created_at"])
-    tags = repo.get("topics") or ([repo["language"]] if repo.get("language") else [])
-    tags = tags[:3] or ["Project"]
-    chips = "".join(
-        f'<span class="chip">{title_case(t)}</span>' for t in tags
-    )
     # data-autogen marks this card as safe to refresh on a later run. Cards
     # without it have been written or edited by hand -- several of those have
     # much better copy than the repo's one-line GitHub description, so a
@@ -130,8 +151,8 @@ def build_card(repo):
         f'            {thumb_html(name, title)}\n'
         f'            <h4>{title}</h4>\n'
         f'            <div class="project-date">{date}</div>\n'
-        f'            <p>{desc}</p>\n'
-        f'            <div class="chip-row">{chips}</div>\n'
+        f'            <p>{description(repo)}</p>\n'
+        f'            <div class="chip-row">{chips_html(repo)}</div>\n'
         f'            {app_link_html(repo)}<a class="repo-link" href="https://github.com/{USERNAME}/{name}" '
         f'target="_blank" rel="noopener">View on GitHub →</a>\n'
         f'          </div>\n'
@@ -164,13 +185,11 @@ def refresh_autogen_cards(html, repos_by_name):
             return match.group(0)
 
         new_body = body
-        desc = repo["description"] or f"See the {repo['name']} repository on GitHub for details."
-        new_body = re.sub(r"<p>.*?</p>", f"<p>{desc}</p>", new_body, count=1, flags=re.DOTALL)
-        tags = (repo.get("topics") or ([repo["language"]] if repo.get("language") else []))[:3] or ["Project"]
-        chips = "".join(f'<span class="chip">{title_case(t)}</span>' for t in tags)
+        # Replacements are functions, not strings: re.sub reads "\\" in a string as an escape.
+        new_body = re.sub(r"<p>.*?</p>", lambda _: f"<p>{description(repo)}</p>", new_body, count=1, flags=re.DOTALL)
         new_body = re.sub(
             r'<div class="chip-row">.*?</div>',
-            f'<div class="chip-row">{chips}</div>',
+            lambda _: f'<div class="chip-row">{chips_html(repo)}</div>',
             new_body, count=1, flags=re.DOTALL,
         )
         new_body = re.sub(r"<h4>.*?</h4>", f"<h4>{title_case(repo['name'])}</h4>", new_body, count=1)
@@ -213,7 +232,7 @@ def sync_filter_counts(html):
         return f'{head}data-filter="{filt}">{label}<span class="filter-count">{n}</span>'
 
     return re.sub(
-        r'(<button class="filter-btn(?: active)?" )data-filter="([^"]+)">([^<]*)<span class="filter-count">(\d+)</span>',
+        r'(<button class="filter-btn(?: active)?" (?:aria-pressed="[a-z]+" )?)data-filter="([^"]+)">([^<]*)<span class="filter-count">(\d+)</span>',
         repl,
         html,
     )
@@ -228,7 +247,7 @@ def main():
     repos_by_name = {r["name"]: r for r in repos}
     new_repos = [
         r for r in repos
-        if not r["fork"] and r["name"] not in SKIP_REPOS and r["name"] not in known
+        if not r["fork"] and not r.get("archived") and r["name"] not in SKIP_REPOS and r["name"] not in known
     ]
 
     if new_repos:
