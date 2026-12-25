@@ -4,6 +4,18 @@ function toggleTheme(){
   document.getElementById('themeToggle').textContent = isLight ? 'Dark' : 'Light';
   try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch(e) {}
 }
+// The pages' security policy blocks code inside the HTML, so the buttons and pictures are wired up here.
+(function(){
+  const theme = document.getElementById('themeToggle');
+  if (theme) theme.addEventListener('click', toggleTheme);
+  const print = document.getElementById('printPage');
+  if (print) print.addEventListener('click', () => window.print());
+  // A picture that can't be loaded makes room for the initials next to it.
+  document.querySelectorAll('img[data-fallback]').forEach(img => {
+    const swap = () => { img.style.display = 'none'; img.nextElementSibling.style.display = 'flex'; };
+    if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap);
+  });
+})();
 document.addEventListener('DOMContentLoaded', () => {
   if (document.documentElement.classList.contains('light')) {
     const btn = document.getElementById('themeToggle');
