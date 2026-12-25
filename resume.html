@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-DRz2fv7vDZr7Dho1rCKDWoPWF5cNG4ml20WStbDV1Do='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Isherveer Bhullar | Resume</title>
 <meta name="description" content="Work history, education and skills of Isherveer Bhullar, Computer Science student at the University of Waikato.">
@@ -29,7 +30,7 @@
 
 <div class="topbar glass">
   <div class="brand">
-    <div class="ring"><img src="profile.jpg" alt="Isherveer Bhullar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><b style="display:none;">IB</b></div>
+    <div class="ring"><img src="profile.jpg" alt="Isherveer Bhullar" data-fallback><b style="display:none;">IB</b></div>
     <div>
       <div class="name">Isherveer Bhullar</div>
       <div class="rec"><span class="dot"></span>REC · PORTFOLIO</div>
@@ -43,13 +44,13 @@
     <a class="nav-btn" href="credentials.html">Credentials</a>
     <a class="nav-btn" href="contact.html">Contact</a>
   </nav>
-  <button class="icon-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Switch colour theme">Light</button>
+  <button class="icon-btn" id="themeToggle" aria-label="Switch colour theme">Light</button>
 </div>
 
 <div class="layout">
   <!-- SIDEBAR -->
   <aside class="sidebar glass">
-    <div class="avatar-wrap"><div class="avatar"><img src="profile.jpg" alt="Isherveer Bhullar" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><b style="display:none;">IB</b></div></div>
+    <div class="avatar-wrap"><div class="avatar"><img src="profile.jpg" alt="Isherveer Bhullar" data-fallback><b style="display:none;">IB</b></div></div>
     <h1>Isherveer Bhullar</h1>
     <span class="role-chip">CS STUDENT · DRONE PILOT · EDITOR</span>
     <div class="status"><span class="dot"></span> Open to summer internships</div>
@@ -74,7 +75,7 @@
         <span class="eyebrow">RESUME</span>
         <h2 class="headline">Experience & education.</h2>
         <p class="lede">Work history, study, and the skills that came with both.</p>
-        <div class="btn-row no-print"><button class="btn-s" type="button" onclick="window.print()">Print or save as PDF</button></div>
+        <div class="btn-row no-print"><button class="btn-s" type="button" id="printPage">Print or save as PDF</button></div>
 
         <h3 class="sub">Experience</h3>
         <div class="t-item">
@@ -159,6 +160,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
