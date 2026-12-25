@@ -1,4 +1,6 @@
 """Checks on the pages themselves: broken local links, missing basics, unbalanced tags."""
+import base64
+import hashlib
 import re
 import unittest
 from html.parser import HTMLParser
@@ -46,6 +48,18 @@ class PageTests(unittest.TestCase):
                 url = (a.get("href") or a.get("src") or "").split("#")[0].split("?")[0]
                 if url and url != "/" and not re.match(r"[a-z]+:", url):
                     self.assertTrue((ROOT / url.lstrip("/")).is_file(), f"{path.name}: {url}")
+
+    def test_security_policy_allows_only_our_own_code(self):
+        for path in PAGES:
+            text = path.read_text(encoding="utf-8")
+            policy = [a["content"] for t, a in load(path).tags if a.get("http-equiv") == "Content-Security-Policy"]
+            self.assertEqual(len(policy), 1, path.name)
+            self.assertLess(text.index("Content-Security-Policy"), text.index("<script"), path.name)
+            for code in re.findall(r"<script>(.*?)</script>", text, re.S):
+                digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+                self.assertIn(f"'sha256-{digest}'", policy[0], f"{path.name}: update the fingerprint of the inline script")
+            for tag, a in load(path).tags:
+                self.assertFalse([k for k in a if k.startswith("on")], f"{path.name}: <{tag}> has inline code, which is blocked")
 
     def test_images_and_frames_are_described(self):
         for path in PAGES:
