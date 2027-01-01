@@ -389,3 +389,12 @@ button.btn-s{font-family:inherit; cursor:pointer;}
   h2.headline{font-size:22pt;}
   .t-item,.check-item,.cred-item{break-inside:avoid;}
 }
+
+/* the switch between the two versions of the site */
+footer .version{display:inline-flex; align-items:center; gap:10px; margin-top:16px; font-weight:600; color:var(--ink);}
+footer .version:hover{text-decoration:none;}
+.version i{width:42px; height:24px; border-radius:12px; background:var(--ink-faint); position:relative; flex:none;}
+.version i::after{content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:transform .18s;}
+.version:hover i::after{transform:translateX(5px);}
+@media (prefers-reduced-motion:reduce){ .version i::after{transition:none;} }
+.two-col a,.t-desc a,.cred-org a{color:inherit; text-underline-offset:3px;}

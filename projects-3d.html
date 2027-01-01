@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Isherveer Bhullar</title>
+<meta name="description" content="Apps, home server tools, underwater robots and other projects by Isherveer Bhullar.">
+<link rel="canonical" href="https://codemastervy.github.io/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects | Isherveer Bhullar">
+<meta property="og:description" content="Apps, home server tools, underwater robots and other projects by Isherveer Bhullar.">
+<meta property="og:url" content="https://codemastervy.github.io/projects-3d.html">
+<meta property="og:image" content="https://codemastervy.github.io/assets/scene/share.jpg">
+<meta name="theme-color" content="#06222f">
+<link rel="icon" type="image/jpeg" href="profile.jpg">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style-3d.css?v=2">
+<script src="script-3d.js?v=1" defer></script>
+</head>
+<body class="p-projects deep">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <a class="who" href="index-3d.html">Isherveer Bhullar</a>
+  <nav aria-label="Pages">
+    <a href="videos-3d.html">Videos</a>
+    <a href="projects-3d.html" aria-current="page">Projects</a>
+    <a href="resume-3d.html">Resume</a>
+    <a href="credentials-3d.html">Credentials</a>
+    <a href="contact-3d.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="banner">
+    <div>
+      <h1>Projects</h1>
+      <p>Each of these is also a light at the bottom of the lake on the <a href="index-3d.html#lights">home page</a>. A GitHub Action adds new ones by itself.</p>
+    </div>
+    <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 14C120 2 210 4 330 13s210 12 330 3 190-14 300-5 150 12 240 4v15H0z"/></svg>
+  </div>
+
+  <div class="page">
+    <section class="panel active" id="projects">
+      <div class="card">
+        <div class="filter-row">
+          <button class="filter-btn active" aria-pressed="true" data-filter="all">Everything <span class="filter-count">38</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="app-dev">App dev <span class="filter-count">20</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="systems">Systems <span class="filter-count">15</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="media">Media <span class="filter-count">2</span></button>
+          <button class="filter-btn" aria-pressed="false" data-filter="leadership">Leadership <span class="filter-count">1</span></button>
+        </div>
+
+        <input class="project-search" id="projectSearch" type="search" placeholder="Search projects" aria-label="Search projects" hidden>
+        <p class="no-match" id="noMatch" role="status" hidden>No projects match.</p>
+
+        <div class="project-grid">
+          <div class="project-card" data-category="systems">
+            <div class="project-thumb"><img src="assets/thumbs/liquid-os.png" alt="The Liquid OS desktop, running in QEMU" loading="lazy"></div>
+            <h4>Liquid OS</h4>
+            <div class="project-date">Sep 2026 to Present</div>
+            <p>Ubuntu 24.04 with a glass GNOME desktop, built by GitHub Actions and live-build. One wrong letter in casper.conf dropped it into a BusyBox shell, and an image I thought was broken turned out to be a virtual machine with too little memory. The download is a 2.4&nbsp;GB ISO.</p>
+            <div class="chip-row"><span class="chip">Linux Distro</span><span class="chip">Live Build</span><span class="chip">GitHub Actions</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/liquid-os" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev">
+            <div class="project-thumb project-thumb--icon"><img src="assets/thumbs/simple-smb-file-browser.png" alt="Simple SMB File Browser app icon" loading="lazy"></div>
+            <h4>Simple SMB File Browser</h4>
+            <div class="project-date">Aug 2026 to Present</div>
+            <p>Browses network shares from an iPhone, iPad or Mac. It uploads, downloads, renames and moves files, in two panes if you want them. Written in SwiftUI on top of AMSMB2.</p>
+            <div class="chip-row"><span class="chip">SwiftUI</span><span class="chip">iOS & macOS</span><span class="chip">Networking</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/simple-smb-file-browser" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev">
+            <div class="project-thumb"><img src="assets/thumbs/smb-web-client.jpg" alt="The SMB Web Client browsing a share" loading="lazy"></div>
+            <h4>SMB Web Client</h4>
+            <div class="project-date">Aug 2026 to Present</div>
+            <p>The same file browser as a web page, for phones and laptops without the app. It runs in Docker and only connects to shares, it does not host any.</p>
+            <div class="chip-row"><span class="chip">Docker</span><span class="chip">Python</span><span class="chip">Self-hosted</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/smb-web-client" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems">
+            <div class="project-thumb"><img src="assets/thumbs/nas-dashboard.png" alt="The NAS Dashboard host overview" loading="lazy"></div>
+            <h4>NAS Dashboard</h4>
+            <div class="project-date">Aug 2026 to Present</div>
+            <p>I wrote this to replace CasaOS on my home server. One container has the file browser, SMB sharing and system monitor, and nothing is shared until you turn it on.</p>
+            <div class="chip-row"><span class="chip">Docker</span><span class="chip">Python</span><span class="chip">Self-hosted</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/nas-dashboard" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev">
+            <div class="project-thumb"><img src="assets/thumbs/floppy-run.png" alt="Floppy Run promo artwork" loading="lazy"></div>
+            <h4>Floppy Run</h4>
+            <div class="project-date">Aug 2026 to Present</div>
+            <p>A 2D platformer about a smiling floppy disk. Made in 2023 for a Level 3 game development course. It is not good.</p>
+            <div class="chip-row"><span class="chip">C#</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/floppy-run" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems">
+            <div class="project-thumb"><img src="assets/thumbs/homelab-server.jpg" alt="Diagram: devices backed up to an Ubuntu Server running photo backup, DNS filtering, Time Machine and home automation" loading="lazy"></div>
+            <h4>Home Server: Self-Hosted Infrastructure</h4>
+            <div class="project-date">Self-hosted, ongoing</div>
+            <p>An Ubuntu server with 36 Docker containers. My family uses it every day for photo backup, films, DNS filtering, Time Machine and home automation. I traced a login bug to Samba itself, fixed it with systemd and rebooted the server to check.</p>
+            <div class="chip-row"><span class="chip">Docker</span><span class="chip">Linux</span><span class="chip">Networking</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/homelab-server" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev">
+            <div class="project-thumb project-thumb--tall"><img src="assets/thumbs/unity-app.jpg" alt="Unity app home screen with the daily affirmation and mood check-in" loading="lazy"></div>
+            <h4>Unity: Mental Health Super App</h4>
+            <div class="project-date">March 2023 to Present</div>
+            <p>A mental health app for kids and teens, made with a team in the App Launchpad programme. The plan is to offer it to New Zealand schools.</p>
+            <div class="chip-row"><span class="chip">App Launchpad</span><span class="chip">Team project</span><span class="chip">Mental health</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/unity-app/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/unity-app" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="media">
+            <div class="project-thumb"><img src="assets/thumbs/live-streaming-guide.jpg" alt="Diagram: three cameras and an audio interface into an ATEM Mini, then OBS Studio, then the live stream and recording" loading="lazy"></div>
+            <h4>Live Event Streaming Runbook</h4>
+            <div class="project-date">Volunteer AV crew</div>
+            <p>How to run a multi-camera live stream with OBS Studio, a Blackmagic ATEM Mini and outside audio. I wrote it so the next volunteer can do it without me there.</p>
+            <div class="chip-row"><span class="chip">OBS Studio</span><span class="chip">ATEM Mini</span><span class="chip">Live production</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/live-streaming-guide" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems">
+            <div class="project-thumb"><img src="assets/thumbs/dependency-update-workflow.jpg" alt="Diagram: scheduled update check, approval email, pull request, merge only if tests pass" loading="lazy"></div>
+            <h4>Dependency Update Workflow</h4>
+            <div class="project-date">Aug 2026 to Present</div>
+            <p>Checks for pip, npm and Docker updates on a schedule, emails me for approval, and merges only if the tests pass. Two of my other repos use it.</p>
+            <div class="chip-row"><span class="chip">GitHub Actions</span><span class="chip">CI/CD</span><span class="chip">Python</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/dependency-update-workflow" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="media">
+            <div class="project-thumb"><img src="assets/thumbs/design-video-portfolio.jpg" alt="Diagram: brief, rough cut, colour and audio, design, delivery" loading="lazy"></div>
+            <h4>Freelance Video & Design Portfolio</h4>
+            <div class="project-date">Freelance</div>
+            <p>How I run freelance video and design jobs next to my degree, from the brief and rough cut to colour, sound and export.</p>
+            <div class="chip-row"><span class="chip">Video editing</span><span class="chip">Design</span><span class="chip">Freelance</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/design-video-portfolio" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="leadership">
+            <div class="project-thumb"><img src="assets/thumbs/class-rep.jpg" alt="Diagram: classmates in COMPX102 and MRKTG101, the class rep, and course staff, with feedback both ways" loading="lazy"></div>
+            <h4>Class Representative Programme</h4>
+            <div class="project-date">July to December 2026</div>
+            <p>Elected class rep for COMPX102 and MRKTG101 in the same semester. I took feedback from both classes to the staff.</p>
+            <div class="chip-row"><span class="chip">Waikato</span><span class="chip">Communication</span></div>
+          </div>
+          <div class="project-card" data-category="systems">
+            <div class="project-thumb"><img src="assets/thumbs/portfolio-sync-action.jpg" alt="Diagram: daily schedule, GitHub API, new repo check, portfolio card and profile README, commit" loading="lazy"></div>
+            <h4>Portfolio Sync Action</h4>
+            <div class="project-date">Aug 2026 to Present</div>
+            <p>The GitHub Action that adds my new public repos to this site and to my profile README.</p>
+            <div class="chip-row"><span class="chip">Automation</span><span class="chip">GitHub Actions</span><span class="chip">Portfolio</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/portfolio-sync-action" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/Aquabots-Code-2026.jpg" alt="Aquabots Code 2026 screenshot" loading="lazy"></div>
+            <h4>Aquabots Code 2026</h4>
+            <div class="project-date">Sep 2026 to Present</div>
+            <p>PS4 controller → Arduino Mega control system for an underwater ROV (AquaBots). Python (pygame + pyserial) reads the gamepad and streams motor commands over serial; an Arduino sketch drives 4x BTS7960 modules for two drive thrusters and two lift thrusters.</p>
+            <div class="chip-row"><span class="chip">Python</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/Aquabots-Code-2026" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/isherveers-tech-services.png" alt="Home page of the Isherveer's Tech Services site" loading="lazy"></div>
+            <h4>Isherveers Tech Services</h4>
+            <div class="project-date">Oct 2026 to Present</div>
+            <p>Computer/IT support, drone aerial photography, and custom 3D printing, Rotorua, NZ</p>
+            <div class="chip-row"><span class="chip">HTML</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/isherveers-tech-services" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/smb-share-manager.png" alt="SMB Share Manager file browser" loading="lazy"></div>
+            <h4>SMB Share Manager</h4>
+            <div class="project-date">Oct 2026 to Present</div>
+            <p>Small Docker container with a web UI for managing Samba shares and SMB users</p>
+            <div class="chip-row"><span class="chip">Python</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/smb-share-manager" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/galaxy-bridge.jpg" alt="Grid of watch faces from the Galaxy Bridge watch app" loading="lazy"></div>
+            <h4>Galaxy Bridge</h4>
+            <div class="project-date">Oct 2026 to Present</div>
+            <p>Use a Samsung Galaxy Watch (Wear OS) with an iPhone: Apple Health sync, iPhone notifications, calls, music, camera remote</p>
+            <div class="chip-row"><span class="chip">Swift</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/galaxy-bridge" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/ha-tv-app.jpg" alt="Home Assistant dashboard on a TV with cameras and weather" loading="lazy"></div>
+            <h4>HA TV App</h4>
+            <div class="project-date">Nov 2026 to Present</div>
+            <p>Home Assistant dashboard for Android TV / Google TV, driven by the remote, with a door-camera pop-up over any app</p>
+            <div class="chip-row"><span class="chip">Android TV</span><span class="chip">Google TV</span><span class="chip">Home Assistant</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/ha-tv-app" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/tv-home-card.png" alt="TV Home card showing rooms and devices" loading="lazy"></div>
+            <h4>TV Home Card</h4>
+            <div class="project-date">Nov 2026 to Present</div>
+            <p>Remote-first Home Assistant dashboard card for Android TV / Google TV: cameras, rooms, lights, D-pad navigation</p>
+            <div class="chip-row"><span class="chip">Android TV</span><span class="chip">HACS</span><span class="chip">Home Assistant</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/tv-home-card" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/underwater-rov-backup.png" alt="ROV backup dashboard" loading="lazy"></div>
+            <h4>Underwater ROV Backup</h4>
+            <div class="project-date">Nov 2026 to Present</div>
+            <p>ROV backup: laptop (EndeavourOS) + Arduino Mega drives 4x BTS7960 from a PS5/PS4 controller</p>
+            <div class="chip-row"><span class="chip">Python</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/underwater-rov-backup" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/underwater-rov.jpg" alt="ROV touchscreen dashboard showing thrusters and controller" loading="lazy"></div>
+            <h4>Underwater ROV</h4>
+            <div class="project-date">Nov 2026 to Present</div>
+            <p>Raspberry Pi 4 ROV: PS5/PS4 controller over Bluetooth drives 4x BTS7960 thrusters, with touchscreen dashboard, drive profiles and camera</p>
+            <div class="chip-row"><span class="chip">Python</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/underwater-rov" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/tv-home.jpg" alt="TV Home screenshot" loading="lazy"></div>
+            <h4>TV Home</h4>
+            <div class="project-date">Nov 2026 to Present</div>
+            <p>Android / Google TV home screen for my TCL: glass clock and dock, What&#x27;s on rows from your own streaming apps, search and My List. No ads, no accounts.</p>
+            <div class="chip-row"><span class="chip">JavaScript</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/tv-home" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/arc-volume.jpg" alt="Arc Volume screenshot" loading="lazy"></div>
+            <h4>ARC Volume</h4>
+            <div class="project-date">Nov 2026 to Present</div>
+            <p>Android TV app that shows a soundbar&#x27;s real volume level on screen when HDMI ARC takes over the volume, plus a D-pad soundbar control panel.</p>
+            <div class="chip-row"><span class="chip">Java</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/arc-volume" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/aquabots-rov-hull.jpg" alt="Aquabots ROV Hull screenshot" loading="lazy"></div>
+            <h4>Aquabots ROV Hull</h4>
+            <div class="project-date">Nov 2026 to Present</div>
+            <p>Aqua Bots v14: streamlined, self-righting 3D-printed ROV hull for 4 bilge-pump thrusters. Print files for Bambu H2S (PLA/PETG), SolidCraft + build123d models, 6-DOF sim and FEA.</p>
+            <div class="chip-row"><span class="chip">Python</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/aquabots-rov-hull" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/jellyfin-custom-tv.jpg" alt="Jellyfin Custom TV screenshot" loading="lazy"></div>
+            <h4>Jellyfin Custom TV</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Home Media Server: unofficial customised Jellyfin Android TV client + companion server plugin (GPL-2.0). Not affiliated with the Jellyfin project.</p>
+            <div class="chip-row"><span class="chip">Kotlin</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/jellyfin-custom-tv" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/jellyfin-direct-live.jpg" alt="Jellyfin Direct Live screenshot" loading="lazy"></div>
+            <h4>Jellyfin Direct Live</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Unofficial Jellyfin 12.4 plugin: faster Live TV starts by direct-playing the channel&#x27;s own stream, with automatic fallback</p>
+            <div class="chip-row"><span class="chip">C#</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/jellyfin-direct-live" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/chores.jpg" alt="Chores screenshot" loading="lazy"></div>
+            <h4>Chores</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Fair chore rota for a household or flat: chores rotate to whoever has done them least, with optional pocket money. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/chores/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/chores" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/focus.jpg" alt="Focus screenshot" loading="lazy"></div>
+            <h4>Focus</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Study planner that spreads sessions before each exam (weakest topics, nearest exams first) plus a focus timer. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/focus/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/focus" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/pack.jpg" alt="Pack screenshot" loading="lazy"></div>
+            <h4>Pack</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Packing lists that work themselves out from trip length, type and weather, and remember what you add. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/pack/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/pack" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/habits.jpg" alt="Habits screenshot" loading="lazy"></div>
+            <h4>Habits</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Habit tracker with flexible goals (certain days or N times a week), fair streaks and heatmaps. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/habits/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/habits" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/split.jpg" alt="Split screenshot" loading="lazy"></div>
+            <h4>Split</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Share costs with flatmates or on a trip: split expenses, see balances, settle up in few payments. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/split/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/split" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/home-panel.jpg" alt="Home Panel screenshot" loading="lazy"></div>
+            <h4>Home Panel</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Fast, tidy Home Assistant dashboard for phones, tablets and the TV. Connects directly with a long-lived token.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/home-panel/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/home-panel" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/garage.jpg" alt="Garage screenshot" loading="lazy"></div>
+            <h4>Garage</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Car log for NZ: WOF, rego, service and RUC reminders, fuel economy and running costs. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/garage/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/garage" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/meals.jpg" alt="Meals screenshot" loading="lazy"></div>
+            <h4>Meals</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Weekly meal planner: recipes, a week of dinners, and a shopping list sorted by aisle. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/meals/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/meals" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/recall.jpg" alt="Recall screenshot" loading="lazy"></div>
+            <h4>Recall</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Flashcards with spaced repetition and practice tests, made from your notes. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/recall/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/recall" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/bills.jpg" alt="Bills screenshot" loading="lazy"></div>
+            <h4>Bills</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Track bills and subscriptions: due dates, totals, reminders, calendar export. Data stays on your device.</p>
+            <div class="chip-row"><span class="chip">Local First</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+            <a class="repo-link" href="https://codemastervy.github.io/bills/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="repo-link" href="https://github.com/codemastervy/bills" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/nvr-view.jpg" alt="NVR View screenshot" loading="lazy"></div>
+            <h4>NVR View</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Android TV live view for Reolink, Provision-ISR and ONVIF camera recorders</p>
+            <div class="chip-row"><span class="chip">Kotlin</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/nvr-view" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="app-dev" data-autogen="true">
+            <div class="project-thumb"></div>
+            <h4>Jellyfin DVD Menus</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Original DVD disc menus for Jellyfin (web, mobile apps, TV app). Unofficial.</p>
+            <div class="chip-row"><span class="chip">C#</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/jellyfin-dvd-menus" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+          <div class="project-card" data-category="systems" data-autogen="true">
+            <div class="project-thumb"><img src="assets/thumbs/goldair-gppf320-ha.jpg" alt="Goldair GPPF320 HA screenshot" loading="lazy"></div>
+            <h4>Goldair GPPF320 HA</h4>
+            <div class="project-date">Dec 2026 to Present</div>
+            <p>Goldair GPPF320 Wi-Fi pedestal fan in Home Assistant, no-key keepalive to stop Wi-Fi drops, and a Mushroom/card-mod card with F1–F4 speed buttons and oscillate. Network-only, no flashing.</p>
+            <div class="chip-row"><span class="chip">Python</span></div>
+            <a class="repo-link" href="https://github.com/codemastervy/goldair-gppf320-ha" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <span>Isherveer Bhullar, Rotorua, New Zealand</span>
+  <a class="version" href="projects.html" data-version><i aria-hidden="true"></i>3D version is on</a>
+  <a href="mailto:isherveer@gmail.com">isherveer@gmail.com</a>
+  <a href="https://github.com/codemastervy" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://www.linkedin.com/in/isherveer-bhullar-572016202/" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+</body>
+</html>

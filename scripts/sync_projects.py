@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Add a project card to projects.html for any public repo not already listed.
+"""Add a project card to projects.html for any public repo not already listed,
+then copy all the cards to projects-3d.html, so both versions of the site match.
 
 Run by .github/workflows/sync-projects.yml. Safe to run manually too:
     python3 scripts/sync_projects.py
@@ -70,7 +71,8 @@ def text(value):
 
 
 def description(repo):
-    return text(repo["description"] or f"See the {repo['name']} repository on GitHub for details.")
+    # Repo descriptions use long dashes a lot. Commas read better on the cards.
+    return text(re.sub(r"\s+[\u2014\u2013]\s+", ", ", repo["description"] or "") or f"See the {repo['name']} repository on GitHub for details.")
 
 
 def chips_html(repo):
@@ -91,7 +93,7 @@ def format_date(created_at):
 SPECIAL_WORDS = {"tv": "TV", "ha": "HA", "rov": "ROV", "smb": "SMB", "nas": "NAS", "api": "API",
                  "ui": "UI", "ios": "iOS", "macos": "macOS", "pwa": "PWA", "typescript": "TypeScript",
                  "javascript": "JavaScript", "github": "GitHub", "obs": "OBS", "dns": "DNS", "arc": "ARC",
-                 "nvr": "NVR", "dvd": "DVD", "html": "HTML", "css": "CSS", "hacs": "HACS", "ci": "CI"}
+                 "nvr": "NVR", "dvd": "DVD", "html": "HTML", "css": "CSS", "hacs": "HACS", "ci": "CI", "gppf320": "GPPF320", "os": "OS"}
 
 
 def title_case(name):
@@ -238,6 +240,27 @@ def sync_filter_counts(html):
     )
 
 
+def card_area(html):
+    """Where the filters and cards start and end. Both versions of the page have the same block."""
+    start, end = html.find('<div class="filter-row">'), html.find(GRID_CLOSE)
+    if start < 0 or end < start:
+        raise SystemExit("Could not find the filters and project grid. The page structure may have changed.")
+    return start, end
+
+
+def copy_to_3d(html):
+    """Put the cards from projects.html into projects-3d.html. Returns True if that changed anything."""
+    twin = PROJECTS_FILE.with_name("projects-3d.html")
+    old = twin.read_text(encoding="utf-8")
+    a, b = card_area(html)
+    c, d = card_area(old)
+    new = old[:c] + html[a:b] + old[d:]
+    if new == old:
+        return False
+    twin.write_text(new, encoding="utf-8")
+    return True
+
+
 def main():
     original = PROJECTS_FILE.read_text(encoding="utf-8")
     html = original
@@ -272,12 +295,15 @@ def main():
 
     if html == original:
         print("projects.html already up to date.")
-        return
+    else:
+        PROJECTS_FILE.write_text(html, encoding="utf-8")
+        counts = re.findall(
+            r'data-filter="([^"]+)">[^<]*<span class="filter-count">(\d+)</span>', html)
+        print("Filter counts now: " + ", ".join(f"{f}={n}" for f, n in counts))
 
-    PROJECTS_FILE.write_text(html, encoding="utf-8")
-    counts = re.findall(
-        r'data-filter="([^"]+)">[^<]*<span class="filter-count">(\d+)</span>', html)
-    print("Filter counts now: " + ", ".join(f"{f}={n}" for f, n in counts))
+    # Even when GitHub had nothing new: a card in projects.html may have been edited by hand.
+    if copy_to_3d(html):
+        print("Copied the cards to projects-3d.html.")
 
 
 if __name__ == "__main__":

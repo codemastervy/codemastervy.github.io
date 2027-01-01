@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isherveer Bhullar</title>
+<meta name="description" content="Isherveer Bhullar flies drones, edits video, writes software and builds underwater robots in Rotorua, New Zealand.">
+<link rel="canonical" href="https://codemastervy.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Isherveer Bhullar">
+<meta property="og:description" content="Drones above the water, robots below it. A portfolio you dive through, from 120 m up to the bottom of Lake Rotorua.">
+<meta property="og:url" content="https://codemastervy.github.io/index-3d.html">
+<meta property="og:image" content="https://codemastervy.github.io/assets/scene/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06222f">
+<link rel="icon" type="image/jpeg" href="profile.jpg">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style-3d.css?v=2">
+<link rel="modulepreload" href="assets/vendor/three.js">
+<script type="module" src="js/dive.js?v=2"></script>
+<script src="script-3d.js?v=1" defer></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="who" href="index-3d.html" aria-current="page">Isherveer Bhullar</a>
+  <nav aria-label="Pages">
+    <a href="videos-3d.html">Videos</a>
+    <a href="projects-3d.html">Projects</a>
+    <a href="resume-3d.html">Resume</a>
+    <a href="credentials-3d.html">Credentials</a>
+    <a href="contact-3d.html">Contact</a>
+  </nav>
+</header>
+
+<nav class="depth" aria-label="Height and depth">
+  <a href="#about"><span>About me</span></a>
+  <a href="#videos"><span>Videos</span></a>
+  <a href="#work"><span>Uni and work</span></a>
+  <a href="#rov"><span>The ROV</span></a>
+  <a href="#tv"><span>TV apps</span></a>
+  <a href="#watch"><span>Wear OS Bridge</span></a>
+  <a href="#server"><span>Home server</span></a>
+  <a href="#laptop"><span>Liquid OS</span></a>
+  <a href="#floppy"><span>Floppy Run</span></a>
+  <a href="#lights"><span>Every project</span></a>
+  <div id="needle" aria-hidden="true"><b id="alt">0 m</b></div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section id="start" data-stop="start">
+    <div class="stick hero">
+      <h1>Isherveer Bhullar</h1>
+      <p class="lead">I fly drones, edit video, write software and build underwater robots. I live in Rotorua, so this site goes up over the lake and then down to the bottom of it.</p>
+      <div class="sky">
+        <p>It is <span id="clock">now</span> in Rotorua. Live shows that sky.</p>
+        <div role="group" aria-label="Time of day"><button type="button" data-sky="now" aria-pressed="true">Live</button><button type="button" data-sky="day" aria-pressed="false">Day</button><button type="button" data-sky="sunset" aria-pressed="false">Sunset</button><button type="button" data-sky="night" aria-pressed="false">Night</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" data-stop="about">
+    <div class="stick"><div class="words">
+      <h2>120 metres up</h2>
+      <p>That is the usual height limit for a drone in New Zealand, and I have the licence to fly one.</p>
+      <p>I started a Bachelor of Applied Computing at the University of Waikato in 2026, majoring in computer science. I am looking for a summer internship.</p>
+      <p class="go"><a class="btn" href="contact-3d.html">Contact me</a><a href="resume-3d.html">Read my resume</a></p>
+    </div></div>
+  </section>
+
+  <section id="videos" data-stop="videos">
+    <div class="stick"><div class="words">
+      <h2>I shoot it and cut it</h2>
+      <p>Most of these went on Western Heights High School's social media. I edit in DaVinci Resolve.</p>
+      <ul class="timeline" aria-label="Some of the videos">
+        <li><a href="videos-3d.html#spirit-day-2025"><img src="assets/videos/spirit-day-2025.webp" alt="Frame from the video" loading="lazy" width="800" height="450"><span>2025 Spirit Day</span></a></li>
+        <li><a href="videos-3d.html#battle-of-the-pans"><img src="assets/videos/battle-of-the-pans.webp" alt="Frame from the video" loading="lazy" width="800" height="450"><span>Battle of the Pans</span></a></li>
+        <li><a href="videos-3d.html#cultural-day-beppu"><img src="assets/videos/cultural-day-beppu.webp" alt="Frame from the video" loading="lazy" width="800" height="450"><span>Cultural Day with Beppu</span></a></li>
+        <li><a href="videos-3d.html#heights-creative-2025"><img src="assets/videos/heights-creative-2025.webp" alt="Frame from the video" loading="lazy" width="800" height="450"><span>Heights Creative 2025</span></a></li>
+        <li><a href="videos-3d.html#te-wiki-o-te-reo"><img src="assets/videos/te-wiki-o-te-reo.webp" alt="Frame from the video" loading="lazy" width="800" height="450"><span>Te Wiki o te Reo Māori</span></a></li>
+        <li><a href="videos-3d.html#interhouse-gaming"><img src="assets/videos/interhouse-gaming.webp" alt="Frame from the video" loading="lazy" width="800" height="450"><span>Interhouse gaming</span></a></li>
+      </ul>
+      <p class="go"><a class="btn" href="videos-3d.html">Watch all 11 videos</a></p>
+    </div></div>
+  </section>
+
+  <section id="work" data-stop="work">
+    <div class="stick"><div class="words">
+      <h2>Uni and the checkouts</h2>
+      <p>I have worked the checkouts at The Warehouse in Rotorua since May 2023. Before that I did a Christmas at Noel Leeming and some admin at Mitchell Downs Tavern.</p>
+      <p>In my first year at Waikato I was elected class rep for two papers, COMPX102 and MRKTG101.</p>
+      <p class="go"><a class="btn" href="resume-3d.html">See the full resume</a></p>
+    </div></div>
+  </section>
+
+  <section id="dive" data-stop="dive" class="gap"></section>
+
+  <section id="rov" data-stop="rov">
+    <div class="stick"><div class="words">
+      <h2>Our underwater robot</h2>
+      <p>This is the Aqua Bots ROV, drawn from the same files we 3D print. We designed the frame in Onshape.</p>
+      <p>Four modified bilge pumps push it around and a pool noodle holds it up. I wrote the software: a Raspberry Pi 4 on board that takes orders from a PS5 controller.</p>
+      <p class="go"><a class="btn" href="https://github.com/codemastervy/underwater-rov" target="_blank" rel="noopener">ROV software</a><a href="https://github.com/codemastervy/aquabots-rov-hull" target="_blank" rel="noopener">Hull files</a></p>
+    </div></div>
+  </section>
+
+  <section id="tv" data-stop="tv">
+    <div class="stick"><div class="words">
+      <h2>I keep fixing our TV</h2>
+      <p>TV Home is a home screen for my TCL with no ads and no accounts. ARC Volume puts the soundbar's real volume on the screen. There are others for the cameras, the lights and our films.</p>
+      <p class="go"><a class="btn" href="https://github.com/codemastervy/tv-home" target="_blank" rel="noopener">TV Home</a><a href="https://github.com/codemastervy/arc-volume" target="_blank" rel="noopener">ARC Volume</a><a href="https://github.com/codemastervy/nvr-view" target="_blank" rel="noopener">NVR View</a></p>
+    </div></div>
+  </section>
+
+  <section id="watch" data-stop="watch">
+    <div class="stick"><div class="words">
+      <h2>A Galaxy Watch on an iPhone</h2>
+      <p>Samsung does not support that, so I wrote Wear OS Bridge. It sends the watch's health data to Apple Health, and puts iPhone notifications, calls and music on the watch.</p>
+      <p class="go"><a class="btn" href="https://github.com/codemastervy/galaxy-bridge" target="_blank" rel="noopener">Wear OS Bridge</a></p>
+    </div></div>
+  </section>
+
+  <section id="server" data-stop="server">
+    <div class="stick"><div class="words">
+      <h2>36 containers, one house</h2>
+      <p>My family uses this Ubuntu server every day for photo backup, films, ad blocking, Time Machine and home automation.</p>
+      <p>When logins to it kept failing I traced the bug to Samba itself, fixed it with systemd, and rebooted the real server to check.</p>
+      <p class="go"><a class="btn" href="https://github.com/codemastervy/homelab-server" target="_blank" rel="noopener">Home server</a><a href="https://github.com/codemastervy/nas-dashboard" target="_blank" rel="noopener">NAS dashboard</a></p>
+    </div></div>
+  </section>
+
+  <section id="laptop" data-stop="laptop">
+    <div class="stick"><div class="words">
+      <h2>My own Linux distro</h2>
+      <p>Liquid OS is Ubuntu 24.04 with a glass desktop, built start to finish by GitHub Actions. You can install it.</p>
+      <p>One wrong letter in casper.conf once dropped the whole thing into a BusyBox shell. That took a while to find.</p>
+      <p class="go"><a class="btn" href="https://github.com/codemastervy/liquid-os" target="_blank" rel="noopener">Liquid OS</a></p>
+    </div></div>
+  </section>
+
+  <section id="floppy" data-stop="floppy">
+    <div class="stick"><div class="words">
+      <h2>It is not good</h2>
+      <p>Floppy Run is a platformer about a smiling floppy disk. This is him. I made it in 2023 for a Level 3 game development course.</p>
+      <p class="go"><a class="btn" href="https://github.com/codemastervy/floppy-run" target="_blank" rel="noopener">Floppy Run</a></p>
+    </div></div>
+  </section>
+
+  <section id="lights" data-stop="lights">
+    <div class="stick"><div class="words wide">
+      <h2>The bottom of the lake</h2>
+      <p>Each light is one of my <span data-count>GitHub</span> projects. Point at one to see its name. When I publish a new repo, a GitHub Action adds a light for it within a day.</p>
+      <p class="go"><a class="btn" href="projects-3d.html">List every project</a></p>
+    </div></div>
+  </section>
+
+  <section id="contact" data-stop="contact">
+    <div class="stick"><div class="words">
+      <h2>Send me an email</h2>
+      <p>For internships, video work, or a question about anything you passed on the way down. The statue is me.</p>
+      <p class="mail"><a href="mailto:isherveer@gmail.com">isherveer@gmail.com</a></p>
+      <p class="go"><button class="btn" type="button" id="copyEmail" hidden>Copy address</button><a href="https://github.com/codemastervy" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/isherveer-bhullar-572016202/" target="_blank" rel="noopener">LinkedIn</a><a href="#start">Back to the surface</a></p>
+      <p><a class="version" href="index.html" data-version><i aria-hidden="true"></i>3D version is on</a></p>
+      <p class="fine">Aerial photos and laser heights of Rotorua from LINZ (CC BY 4.0). Skies and rock from Poly Haven. The lake is 45 m at its deepest.</p>
+    </div></div>
+  </section>
+</main>
+<div id="light-name" role="status" hidden></div>
+</body>
+</html>

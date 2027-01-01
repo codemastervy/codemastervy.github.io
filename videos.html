@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try{if(localStorage.getItem('theme')!=='dark')document.documentElement.classList.add('light');}catch(e){}</script>
 </head>
 <body>
@@ -33,7 +33,7 @@
     <div class="ring"><img src="profile.jpg" alt="Isherveer Bhullar" data-fallback><b style="display:none;">IB</b></div>
     <div>
       <div class="name">Isherveer Bhullar</div>
-      <div class="rec"><span class="dot"></span>REC · PORTFOLIO</div>
+      <div class="rec">Rotorua, New Zealand</div>
     </div>
   </div>
   <nav class="nav-pill" id="tabs" aria-label="Pages">
@@ -52,8 +52,8 @@
   <aside class="sidebar glass">
     <div class="avatar-wrap"><div class="avatar"><img src="profile.jpg" alt="Isherveer Bhullar" data-fallback><b style="display:none;">IB</b></div></div>
     <h1>Isherveer Bhullar</h1>
-    <span class="role-chip">CS STUDENT · DRONE PILOT · EDITOR</span>
-    <div class="status"><span class="dot"></span> Open to summer internships</div>
+    <span class="role-chip">Student, drone pilot, video editor</span>
+    <div class="status"><span class="dot"></span> Looking for a summer internship</div>
 
     <div class="info"><div class="info-label">Email</div><div class="info-value">isherveer@gmail.com</div></div>
     <div class="info"><div class="info-label">Location</div><div class="info-value">Rotorua, Bay of Plenty, NZ</div></div>
@@ -63,7 +63,7 @@
       <a class="social-btn" href="https://github.com/codemastervy" target="_blank" rel="noopener">GitHub</a>
       <a class="social-btn" href="https://www.linkedin.com/in/isherveer-bhullar-572016202/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <a class="cta" href="mailto:isherveer@gmail.com">Get in touch →</a>
+    <a class="cta" href="mailto:isherveer@gmail.com">Email me</a>
     <div class="clock" id="clock">--:--:--</div>
   </aside>
 
@@ -72,54 +72,52 @@
 
     <section class="panel active" id="videos">
       <div class="card glass">
-        <span class="eyebrow">VIDEOS</span>
-        <h2 class="headline">Video work I've shot<br>and edited.</h2>
-        <p class="lede">A showcase of video work edited in DaVinci Resolve, including aerial footage from my drone.</p>
-        <div class="video-note">Most of these videos were edited for Western Heights High School's social media page.</div>
+        <h2 class="headline">Videos</h2>
+        <p class="lede">Most of these were made for the Western Heights High School social media page. I also fly a drone for aerial footage and stills.</p>
         <div class="video-grid">
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1CqFLPRIFViOAjFqG1XEH747Y-wqvdzNe/preview" title="Mr Hodge Sports Video" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">Mr Hodge Sports Video</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="mr-hodge-sports">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1CqFLPRIFViOAjFqG1XEH747Y-wqvdzNe/preview" title="Mr Hodge sports video" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Mr Hodge sports video</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1RnRr5Dwz5xwCU9UcdI9dkIqqUaguKOnD/preview" title="Interhouse Gaming Competition" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">Interhouse Gaming Competition</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="interhouse-gaming">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1RnRr5Dwz5xwCU9UcdI9dkIqqUaguKOnD/preview" title="Interhouse gaming competition" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Interhouse gaming competition</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1lJ2Y13Lf88zwf7dgt3Uk4Ab43bd3x23a/preview" title="Cultural Day (with Beppu)" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">Cultural Day (with Beppu)</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="cultural-day-beppu">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1lJ2Y13Lf88zwf7dgt3Uk4Ab43bd3x23a/preview" title="Cultural Day with Beppu" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Cultural Day with Beppu</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1aQN0mYBR1vd5sVYZGKFXckGzx58Z8UcY/preview" title="Ori Day 2 (v2)" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">Ori Day 2 (v2)</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="ori-day-2">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1aQN0mYBR1vd5sVYZGKFXckGzx58Z8UcY/preview" title="Ori Day 2" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Ori Day 2</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
+          <div class="v-card" id="spirit-day-2024">
             <div class="v-embed"><iframe src="https://drive.google.com/file/d/1WQuriHehqiLd8yHscv37yrT_dNWCtg9X/preview" title="2024 Spirit Day" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">2024 Spirit Day</div><div class="v-tool">Shot & edited · DaVinci Resolve</div></div>
+            <div class="v-body"><div class="v-title">2024 Spirit Day</div><div class="v-tool">Shot and edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1KSptBfLz0cE_-iu7ISlwVU9fVa-YvwqW/preview" title="WHHS Ori Day 1" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">WHHS Ori Day 1</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="ori-day-1">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1KSptBfLz0cE_-iu7ISlwVU9fVa-YvwqW/preview" title="Ori Day 1" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Ori Day 1</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1e2LRwdVSXHwzomM4hdeTknyUqtFooLxX/preview" title="Heights Creative 2025 (v2)" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">Heights Creative 2025 (v2)</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="heights-creative-2025">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1e2LRwdVSXHwzomM4hdeTknyUqtFooLxX/preview" title="Heights Creative 2025" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Heights Creative 2025</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1y-py-PDHfMD8yGMbjJ-hqCkOu9go55ci/preview" title="Battle Of The Pans" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">Battle Of The Pans</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="battle-of-the-pans">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1y-py-PDHfMD8yGMbjJ-hqCkOu9go55ci/preview" title="Battle of the Pans" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Battle of the Pans</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1i_DoiokrgVjx7VQbUiFoKHhHRow4ZZGG/preview" title="Te Wiki O Te Reo" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">Te Wiki O Te Reo</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="te-wiki-o-te-reo">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1i_DoiokrgVjx7VQbUiFoKHhHRow4ZZGG/preview" title="Te Wiki o te Reo Māori" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Te Wiki o te Reo Māori</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
+          <div class="v-card" id="spirit-day-2025">
             <div class="v-embed"><iframe src="https://drive.google.com/file/d/1WQZvkL_95AJ31MsRSFiRkn_XSRGkEa4x/preview" title="2025 Spirit Day" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">2025 Spirit Day</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+            <div class="v-body"><div class="v-title">2025 Spirit Day</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
-          <div class="v-card">
-            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1nnheIObH0a2Xh2bE5WBW7HGmFx50lrgg/preview" title="WHHS Cultural Day Performance (v3)" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-            <div class="v-body"><div class="v-title">WHHS Cultural Day Performance (v3)</div><div class="v-tool">Edited · DaVinci Resolve</div></div>
+          <div class="v-card" id="cultural-day-performance">
+            <div class="v-embed"><iframe src="https://drive.google.com/file/d/1nnheIObH0a2Xh2bE5WBW7HGmFx50lrgg/preview" title="Cultural Day performance" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div class="v-body"><div class="v-title">Cultural Day performance</div><div class="v-tool">Edited in DaVinci Resolve</div></div>
           </div>
         </div>
       </div>
@@ -131,8 +129,8 @@
 <footer>
   <div>
     <div class="fname">Isherveer Bhullar</div>
-    <div>Computer science student, drone pilot, and video editor.</div>
-    <div class="fnote">ROTORUA, NZ · OPEN TO SUMMER INTERNSHIPS</div>
+    <div>Rotorua, New Zealand</div>
+    <a class="version" href="videos-3d.html" data-version><i aria-hidden="true"></i>3D version is off</a>
   </div>
   <div style="display:flex; gap:50px; flex-wrap:wrap;">
     <div style="display:flex; flex-direction:column; gap:8px;">
@@ -148,6 +146,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

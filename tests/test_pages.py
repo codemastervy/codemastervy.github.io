@@ -54,7 +54,8 @@ class PageTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             policy = [a["content"] for t, a in load(path).tags if a.get("http-equiv") == "Content-Security-Policy"]
             self.assertEqual(len(policy), 1, path.name)
-            self.assertLess(text.index("Content-Security-Policy"), text.index("<script"), path.name)
+            if "<script" in text:
+                self.assertLess(text.index("Content-Security-Policy"), text.index("<script"), path.name)
             for code in re.findall(r"<script>(.*?)</script>", text, re.S):
                 digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
                 self.assertIn(f"'sha256-{digest}'", policy[0], f"{path.name}: update the fingerprint of the inline script")
@@ -75,9 +76,49 @@ class PageTests(unittest.TestCase):
                 if a.get("target") == "_blank":
                     self.assertIn("noopener", a.get("rel") or "", path.name)
 
+    def test_scene_files_and_imports_exist(self):
+        """Everything js/ asks for by name is in the repo, and imports only what the bundled three.js exports."""
+        for path in sorted((ROOT / "js").glob("*.js")):
+            code = path.read_text(encoding="utf-8")
+            for url in re.findall(r"'(assets/[\w./-]+\.\w+)'", code):
+                self.assertTrue((ROOT / url).is_file(), f"{path.name}: {url}")
+            for name in re.findall(r"(?:texture|heights)\((?:small \? )?'([\w.-]+)'", code):
+                self.assertTrue((ROOT / "assets/scene" / name).is_file(), f"{path.name}: {name}")
+            for src in re.findall(r"from '(\.[^']+)'", code):
+                self.assertTrue((path.parent / src).is_file(), f"{path.name}: {src}")
+        exported = (ROOT / "assets/vendor/three.js").read_text(encoding="utf-8").rsplit("export{", 1)[1]
+        for path in (ROOT / "js").glob("*.js"):
+            for name in set(re.findall(r"\bT\.([A-Z]\w+)", path.read_text(encoding="utf-8"))):
+                self.assertRegex(exported, rf"\b{name}\b", path.name)
+
+    def test_every_stop_in_the_dive_has_a_section(self):
+        page, code = (ROOT / "index-3d.html").read_text(encoding="utf-8"), (ROOT / "js/dive.js").read_text(encoding="utf-8")
+        for stop in re.findall(r'data-stop="(\w+)"', page):
+            self.assertRegex(code, rf"\b{stop}: (?:\{{|beside)", stop)
+
+    def test_the_two_versions_stay_apart(self):
+        """Every page has a -3d twin. Links stay in the version you are in, except the switch to the twin."""
+        normal = {p.name for p in PAGES if not p.stem.endswith("-3d")} - {"404.html"}
+        self.assertEqual({p.name for p in PAGES if p.stem.endswith("-3d")}, {n.replace(".html", "-3d.html") for n in normal})
+        for path in PAGES:
+            if path.name == "404.html":
+                continue
+            is_3d = path.stem.endswith("-3d")
+            twin = path.name.replace("-3d.html", ".html") if is_3d else path.name.replace(".html", "-3d.html")
+            links = [(a["href"].split("#")[0], "data-version" in a) for t, a in load(path).tags if t == "a" and re.match(r"[\w-]+\.html", a.get("href") or "")]
+            self.assertEqual([href for href, switch in links if switch], [twin], path.name)
+            for href, switch in links:
+                if not switch:
+                    self.assertEqual(href.endswith("-3d.html"), is_3d, f"{path.name}: {href}")
+
+    def test_both_versions_list_the_same_projects(self):
+        cards = [re.findall(r'<div class="project-card".*?\n          </div>', (ROOT / f).read_text(encoding="utf-8"), re.S) for f in ("projects.html", "projects-3d.html")]
+        self.assertEqual(cards[0], cards[1])
+
     def test_every_page_is_in_the_sitemap(self):
         listed = re.findall(r"<loc>https://codemastervy\.github\.io/([^<]*)</loc>", (ROOT / "sitemap.xml").read_text())
-        want = {"" if p.name == "index.html" else p.name for p in PAGES} - {"404.html"}
+        # The 3D pages say the same things, so search engines are pointed at the normal ones.
+        want = {"" if p.name == "index.html" else p.name for p in PAGES if not p.stem.endswith("-3d")} - {"404.html"}
         self.assertEqual(set(listed), want)
 
 

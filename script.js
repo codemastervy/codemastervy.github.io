@@ -89,7 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (n === 0) btn.hidden = true;
   });
 
+  // A card can be linked as #repo-<name>, the same as in the 3D version.
+  cards.forEach(card => {
+    const link = card.querySelector('a[href^="https://github.com/codemastervy/"]');
+    if (link) card.id = 'repo-' + link.getAttribute('href').split('/').pop();
+  });
   const wanted = location.hash.slice(1);
+  const card = wanted.startsWith('repo-') && document.getElementById(wanted);
+  if (card) requestAnimationFrame(() => card.scrollIntoView({ block: 'center' }));
   if (Array.from(buttons).some(b => b.dataset.filter === wanted && !b.hidden)) choose(wanted);
   else apply(); // the browser may have restored text in the search box
 })();
@@ -119,3 +126,9 @@ function tick(){
   if (el) el.textContent = now.toLocaleTimeString('en-NZ', NZ) + ' ' + nzZone(now);
 }
 tick(); setInterval(tick,1000);
+/* Changing version keeps your place on the page, such as a filter or a video. */
+(function(){
+  document.querySelectorAll('a[data-version]').forEach(a => a.addEventListener('click', () => {
+    if (!/index/.test(a.pathname)) a.hash = location.hash;
+  }));
+})();

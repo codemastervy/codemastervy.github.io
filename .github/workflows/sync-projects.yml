@@ -1,4 +1,4 @@
-name: Sync new repos to Projects page
+name: Sync new repos to both Projects pages
 
 on:
   schedule:
@@ -34,6 +34,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add projects.html
+          git add projects.html projects-3d.html
           git commit -m "Add project card(s) for new repo(s)"
           git push
