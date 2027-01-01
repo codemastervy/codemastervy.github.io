@@ -1,5 +1,5 @@
 /* Below the water: a slope from the shallows to 45 m, with my projects sitting on it. */
-import * as T from '../assets/vendor/three.js';
+import * as T from '../vendor/three.js';
 import { NOISE, texture } from './air.js';
 import { television, watch, server, laptop, floppy, loadMascot } from './models.js';
 

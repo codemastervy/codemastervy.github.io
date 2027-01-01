@@ -79,7 +79,7 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(self.run_main(self.page, [repo("liquid-os", description="changed")]), self.page)
 
     def test_the_home_page_can_read_a_synced_card(self):
-        """js/dive.js turns each card into a light. It needs these parts of the markup."""
+        """assets/js/dive.js turns each card into a light. It needs these parts of the markup."""
         card = self.run_main(self.page, [repo()]).split('<div class="project-card"')[-1]
         for part in ('data-category="', "<h4>New Thing</h4>", 'href="https://github.com/codemastervy/new-thing"'):
             self.assertIn(part, card)

@@ -1,5 +1,5 @@
 /* Above the water: Rotorua from LINZ aerial photos and laser heights, under photographed skies. */
-import * as T from '../assets/vendor/three.js';
+import * as T from '../vendor/three.js';
 
 const M = 12;          // metres to one unit across the ground
 const UP = 8;          // metres to one unit of height: hills are drawn half as tall again as life, so they read from lake level

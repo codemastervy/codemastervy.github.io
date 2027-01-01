@@ -16,9 +16,9 @@ The 3D home page is a dive through Lake Rotorua. It starts at the surface, climb
 
 | File | What it is |
 |---|---|
-| `js/dive.js` | Camera stops, scrolling, the waterline and the final picture |
-| `js/air.js`, `js/water.js` | Above and below the surface |
-| `js/models.js` | The drone, ROV, statue and the things on the lake bed |
+| `assets/js/dive.js` | Camera stops, scrolling, the waterline and the final picture |
+| `assets/js/air.js`, `assets/js/water.js` | Above and below the surface |
+| `assets/js/models.js` | The drone, ROV, statue and the things on the lake bed |
 | `assets/scene/`, `assets/app/` | Land, skies, rock, the ROV hull, the statue and the app screens |
 
 There is no build step. Open it through a web server, because browsers block modules on `file://`:
@@ -32,13 +32,13 @@ On the 3D home page, add `?sky=day`, `late`, `sunset` or `night` to the address 
 ## Editing
 
 - **Text:** change it in both `page.html` and `page-3d.html`. Projects are the exception, see below.
-- **The 3D camera:** change the stop with the same name as the section in `STOPS` in `js/dive.js`.
+- **The 3D camera:** change the stop with the same name as the section in `STOPS` in `assets/js/dive.js`.
 - **A video:** copy a `.v-card` in `videos.html` and in `videos-3d.html`, and set the Google Drive file ID. The 3D page also needs a still in `assets/videos/`.
 - **A project:** edit `projects.html` only. The sync below adds new repos, and copies all the cards to `projects-3d.html`. To write a card by hand, leave out `data-autogen` and the sync will not change its text. Run `python3 scripts/sync_projects.py` to copy it over straight away.
 - **A project picture:** add `assets/thumbs/<repo name>.jpg` and the next sync uses it.
 - **CSS or `script.js` changes:** raise the `?v=` number in every page so returning visitors get the new file.
 
-If `js/` starts using another part of three.js, rebuild the trimmed copy in `assets/vendor/three.js`. In an empty folder with `three@0.188.0` and `esbuild` installed, list the names after `T.` in `js/*.js` in a file containing `export { ... } from 'three';`, then run `npx esbuild that-file.js --bundle --minify --format=esm --outfile=three.js`. A test fails if a name is missing.
+If `assets/js/` starts using another part of three.js, rebuild the trimmed copy in `assets/vendor/three.js`. In an empty folder with `three@0.188.0` and `esbuild` installed, list the names after `T.` in `assets/js/*.js` in a file containing `export { ... } from 'three';`, then run `npx esbuild that-file.js --bundle --minify --format=esm --outfile=three.js`. A test fails if a name is missing.
 
 ## Credits
 

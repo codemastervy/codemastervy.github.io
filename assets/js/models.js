@@ -1,6 +1,6 @@
 /* Everything solid in the scene: the drone, the ROV and the things on the lake bed.
    All built from code except the ROV, which is the real print files made lighter. */
-import * as T from '../assets/vendor/three.js';
+import * as T from '../vendor/three.js';
 import { NOISE } from './air.js';
 
 export const ORANGE = 0xff5a1f;

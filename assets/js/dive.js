@@ -1,7 +1,7 @@
 /* The home page: one camera move from the lake's surface, up to 120 m, then down to the bottom.
    The text is ordinary HTML in index-3d.html. This file only draws what is behind it, so the page
    still reads fine if 3D is switched off. */
-import * as T from '../assets/vendor/three.js';
+import * as T from '../vendor/three.js';
 import { air, skyFor, SKIES, texture } from './air.js';
 import { water, bed, DEEP } from './water.js';
 import { drone, rov, bust, letters, inAir, WEATHER, ORANGE } from './models.js';

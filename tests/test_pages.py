@@ -77,8 +77,8 @@ class PageTests(unittest.TestCase):
                     self.assertIn("noopener", a.get("rel") or "", path.name)
 
     def test_scene_files_and_imports_exist(self):
-        """Everything js/ asks for by name is in the repo, and imports only what the bundled three.js exports."""
-        for path in sorted((ROOT / "js").glob("*.js")):
+        """Everything assets/js/ asks for by name is in the repo, and imports only what the bundled three.js exports."""
+        for path in sorted((ROOT / "assets/js").glob("*.js")):
             code = path.read_text(encoding="utf-8")
             for url in re.findall(r"'(assets/[\w./-]+\.\w+)'", code):
                 self.assertTrue((ROOT / url).is_file(), f"{path.name}: {url}")
@@ -87,12 +87,20 @@ class PageTests(unittest.TestCase):
             for src in re.findall(r"from '(\.[^']+)'", code):
                 self.assertTrue((path.parent / src).is_file(), f"{path.name}: {src}")
         exported = (ROOT / "assets/vendor/three.js").read_text(encoding="utf-8").rsplit("export{", 1)[1]
-        for path in (ROOT / "js").glob("*.js"):
+        for path in (ROOT / "assets/js").glob("*.js"):
             for name in set(re.findall(r"\bT\.([A-Z]\w+)", path.read_text(encoding="utf-8"))):
                 self.assertRegex(exported, rf"\b{name}\b", path.name)
 
+    def test_files_are_where_the_domain_can_serve_them(self):
+        """isherveer.dpdns.org only passes on top-level files and the assets folder. Anything else is a 404 there."""
+        for path in PAGES:
+            for tag, a in load(path).tags:
+                url = ((a.get("src") if tag != "a" else None) or (a.get("href") if tag == "link" else None) or "").split("?")[0].lstrip("/")
+                if url and not re.match(r"[a-z]+:", url):
+                    self.assertTrue("/" not in url or url.startswith("assets/"), f"{path.name}: {url}")
+
     def test_every_stop_in_the_dive_has_a_section(self):
-        page, code = (ROOT / "index-3d.html").read_text(encoding="utf-8"), (ROOT / "js/dive.js").read_text(encoding="utf-8")
+        page, code = (ROOT / "index-3d.html").read_text(encoding="utf-8"), (ROOT / "assets/js/dive.js").read_text(encoding="utf-8")
         for stop in re.findall(r'data-stop="(\w+)"', page):
             self.assertRegex(code, rf"\b{stop}: (?:\{{|beside)", stop)
 
